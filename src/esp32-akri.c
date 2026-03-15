@@ -51,6 +51,7 @@ int akri_server_start() {
 		return -1;
 
 	httpd_config_t config = HTTPD_DEFAULT_CONFIG();
+	config.max_uri_handlers = 16;
 
 	/* Start the httpd server */
 	return (int) httpd_start(&akri_server, &config);
